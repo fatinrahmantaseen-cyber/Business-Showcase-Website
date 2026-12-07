@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Product - Business Showcase Website</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">Business Showcase</a>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="accessDeniedBox" class="card hidden">
+      <h1>Access Denied</h1>
+      <p class="subtitle" id="accessDeniedText"></p>
+      <div class="actions-row">
+        <a href="/customer-dashboard.html" class="btn btn-primary">Go to Customer Dashboard</a>
+      </div>
+    </div>
+
+    <div id="editProductContent" class="card form-card hidden">
+      <h1>Edit Product</h1>
+      <p class="subtitle">Update product details, pricing, discount percentage, or image URL.</p>
+
+      <div id="messageBox" class="message-box"></div>
+
+      <form id="editProductForm" class="hidden">
+        <div class="form-group">
+          <label for="productName">Product Name</label>
+          <input type="text" id="productName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Original Price (BDT ৳)</label>
+          <input type="number" id="price" min="1" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+          <label for="discount">Discount Percentage (0 - 100)</label>
+          <input type="number" id="discount" min="0" max="100" step="1" value="0">
+        </div>
+
+        <div id="finalPricePreview" class="price-preview">Final Price Preview: ৳0</div>
+
+        <div class="form-group">
+          <label for="image">Product Image URL</label>
+          <input type="url" id="image" required>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <a href="/manage-products.html" class="btn btn-secondary">Back to Manage Products</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Business Showcase Website &copy; 2026
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/seller.js"></script>
+</body>
+</html>

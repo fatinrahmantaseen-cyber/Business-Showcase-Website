@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Profile - Business Showcase Website</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">Business Showcase</a>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="accessDeniedBox" class="card hidden">
+      <h1>Access Denied</h1>
+      <p class="subtitle" id="accessDeniedText"></p>
+      <div class="actions-row">
+        <a href="/customer-dashboard.html" class="btn btn-primary">Go to Customer Dashboard</a>
+      </div>
+    </div>
+
+    <div id="sellerProfileContent" class="card form-card hidden">
+      <h1>Edit Shop Profile</h1>
+      <p class="subtitle">Keep your shop information accurate so customers can see your business details on products.</p>
+
+      <div id="messageBox" class="message-box"></div>
+
+      <form id="sellerProfileForm">
+        <div class="form-group">
+          <label for="sellerNameInput">Seller Name</label>
+          <input type="text" id="sellerNameInput" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="sellerEmailInput">Seller Email</label>
+          <input type="email" id="sellerEmailInput" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="shopName">Shop Name</label>
+          <input type="text" id="shopName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" required>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Shop Address</label>
+          <input type="text" id="address" placeholder="Enter your shop or business address" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Shop Description</label>
+          <textarea id="description" required></textarea>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Save Shop Profile</button>
+          <a href="/seller-dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Business Showcase Website &copy; 2026
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/seller.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Business Showcase Website</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">Business Showcase</a>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="actions-row" style="margin-top: 0; margin-bottom: 16px;">
+      <a href="/products.html" class="btn btn-secondary btn-sm">&larr; Back to Products</a>
+    </div>
+
+    <div id="detailsStatus" class="message-box"></div>
+
+    <div id="productDetailsCard" class="card hidden">
+      <div class="details-layout">
+        <div>
+          <img id="detailImage" class="details-image" src="" alt="Product image">
+        </div>
+
+        <div>
+          <span class="badge" id="detailCategory"></span>
+          <h1 id="detailName" style="margin-top: 10px;"></h1>
+
+          <div class="price-row" style="margin-top: 12px;">
+            <span class="price-final" id="detailFinalPrice" style="font-size: 24px;"></span>
+            <span class="price-original hidden" id="detailOriginalPrice" style="font-size: 16px;"></span>
+            <span class="discount-badge hidden" id="detailDiscountBadge"></span>
+          </div>
+
+          <p id="detailDescription" class="subtitle" style="margin-top: 10px;"></p>
+
+          <div class="seller-box">
+            <h3>Seller &amp; Shop Information</h3>
+            <ul class="info-list">
+              <li><span class="info-label">Shop Name:</span> <span id="sellerShopName"></span></li>
+              <li><span class="info-label">Seller Name:</span> <span id="sellerPersonName"></span></li>
+              <li><span class="info-label">Email:</span> <span id="sellerEmail"></span></li>
+              <li><span class="info-label">Phone:</span> <span id="sellerPhone"></span></li>
+              <li><span class="info-label">Address:</span> <span id="sellerAddress"></span></li>
+              <li><span class="info-label">About Shop:</span> <span id="sellerDescription"></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Business Showcase</h3>
+          <p>Explore products and local business shops in one simple marketplace.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/products.html">Products</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li>Email: support@businessshowcase.local</li>
+            <li>Phone: +880 1700-000000</li>
+            <li>Location: Dhaka, Bangladesh</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Business Showcase Website &copy; 2026
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/product-details.js"></script>
+</body>
+</html>

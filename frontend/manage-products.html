@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Products - Business Showcase Website</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">Business Showcase</a>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="accessDeniedBox" class="card hidden">
+      <h1>Access Denied</h1>
+      <p class="subtitle" id="accessDeniedText"></p>
+      <div class="actions-row">
+        <a href="/customer-dashboard.html" class="btn btn-primary">Go to Customer Dashboard</a>
+      </div>
+    </div>
+
+    <div id="manageProductsContent" class="card hidden">
+      <div class="section-header">
+        <div>
+          <h1>Manage My Products</h1>
+          <p class="subtitle" style="margin-bottom: 0;">View, edit, update discounts, or delete products from your shop.</p>
+        </div>
+        <div class="actions-row" style="margin-top: 0;">
+          <a href="/add-product.html" class="btn btn-primary">+ Add Product</a>
+          <a href="/seller-dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+      </div>
+
+      <div id="manageMessageBox" class="message-box"></div>
+
+      <div id="manageEmptyState" class="empty-state hidden">
+        <p>You do not have any products yet.</p>
+        <div class="actions-row" style="justify-content: center;">
+          <a href="/add-product.html" class="btn btn-primary btn-sm">Add Your First Product</a>
+        </div>
+      </div>
+
+      <div id="manageTableWrap" class="table-wrapper hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Original Price</th>
+              <th>Discount</th>
+              <th>Final Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="manageProductsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Business Showcase Website &copy; 2026
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/seller.js"></script>
+</body>
+</html>

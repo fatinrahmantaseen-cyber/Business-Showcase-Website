@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard - Business Showcase Website</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">Business Showcase</a>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="accessDeniedBox" class="card hidden">
+      <h1>Access Denied</h1>
+      <p class="subtitle" id="accessDeniedText"></p>
+      <div class="actions-row">
+        <a href="/customer-dashboard.html" class="btn btn-primary">Go to Customer Dashboard</a>
+      </div>
+    </div>
+
+    <div id="sellerDashboardContent" class="hidden">
+      <div class="card">
+        <h1>Welcome, <span id="sellerName">Seller</span></h1>
+        <p class="subtitle" id="shopDescriptionTop"></p>
+
+        <div class="actions-row">
+          <a href="/add-product.html" class="btn btn-primary">+ Add Product</a>
+          <a href="/manage-products.html" class="btn btn-secondary">Manage Products</a>
+          <a href="/seller-profile.html" class="btn btn-secondary">Edit Shop Profile</a>
+          <button type="button" id="dashboardLogoutBtn" class="btn btn-danger">Logout</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="totalProductsCount">0</div>
+          <div class="stat-label">Total Products Listed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statShopName" style="font-size: 20px;">-</div>
+          <div class="stat-label">Shop Name</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statDiscountCount">0</div>
+          <div class="stat-label">Products With Active Discounts</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h2>Seller Account</h2>
+          <ul class="info-list">
+            <li><span class="info-label">Full Name:</span> <span id="infoName"></span></li>
+            <li><span class="info-label">Email:</span> <span id="infoEmail"></span></li>
+            <li><span class="info-label">Account Type:</span> <span class="badge" id="infoRole"></span></li>
+            <li><span class="info-label">Member Since:</span> <span id="infoCreated"></span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Shop Profile</h2>
+          <ul class="info-list">
+            <li><span class="info-label">Shop Name:</span> <span id="shopName"></span></li>
+            <li><span class="info-label">Phone:</span> <span id="shopPhone"></span></li>
+            <li><span class="info-label">Address:</span> <span id="shopAddress"></span></li>
+            <li><span class="info-label">Description:</span> <span id="shopDescription"></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h2>My Products</h2>
+          <a href="/manage-products.html" class="btn btn-secondary btn-sm">Open Full Manager</a>
+        </div>
+
+        <div id="dashboardProductsStatus" class="message-box"></div>
+        <div id="dashboardProductsEmpty" class="empty-state hidden">
+          <p>You have not added any products yet.</p>
+          <div class="actions-row" style="justify-content: center;">
+            <a href="/add-product.html" class="btn btn-primary btn-sm">Add Your First Product</a>
+          </div>
+        </div>
+
+        <div id="dashboardProductsTableWrap" class="table-wrapper hidden">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Original Price</th>
+                <th>Discount</th>
+                <th>Final Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardProductsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Business Showcase Website &copy; 2026
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/seller.js"></script>
+</body>
+</html>

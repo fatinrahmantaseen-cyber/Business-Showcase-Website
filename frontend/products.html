@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Business Showcase Website</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">Business Showcase</a>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h1>Product Showcase</h1>
+      <p class="subtitle">Browse products from registered sellers across all categories.</p>
+
+      <form id="filterForm" class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search by product name, description, or category...">
+        <select id="categoryFilter" aria-label="Filter by category"></select>
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+      </form>
+    </div>
+
+    <div id="productsStatus" class="message-box"></div>
+    <div id="productsGrid" class="products-grid"></div>
+
+    <div id="productsEmptyState" class="empty-state hidden">
+      <h2>No Products Found</h2>
+      <p class="subtitle">No matching products are available right now. Try clearing your search or check back later.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Business Showcase</h3>
+          <p>Explore products and local business shops in one simple marketplace.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/products.html">Products</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li>Email: support@businessshowcase.local</li>
+            <li>Phone: +880 1700-000000</li>
+            <li>Location: Dhaka, Bangladesh</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Business Showcase Website &copy; 2026
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/showcase.js"></script>
+</body>
+</html>

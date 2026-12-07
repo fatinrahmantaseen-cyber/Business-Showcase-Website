@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Business Showcase Website</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">Business Showcase</a>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="dashboard-grid">
+      <div class="card">
+        <h1>Contact Us</h1>
+        <p class="subtitle">Have a question about Business Showcase Website or want to reach our team? Send us a message below.</p>
+
+        <div id="contactMessageBox" class="message-box"></div>
+
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="contactName">Your Name</label>
+            <input type="text" id="contactName" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" placeholder="What is your inquiry about?" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Platform Contact Information</h2>
+        <p class="subtitle">Reach out to our academic project support desk during working hours.</p>
+        <ul class="info-list">
+          <li><span class="info-label">Email:</span> support@businessshowcase.local</li>
+          <li><span class="info-label">Phone:</span> +880 1700-000000</li>
+          <li><span class="info-label">Address:</span> Department of CSE, Dhaka, Bangladesh</li>
+          <li><span class="info-label">Hours:</span> Sunday &ndash; Thursday, 9:00 AM &ndash; 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Business Showcase</h3>
+          <p>Explore products and local business shops in one simple marketplace.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/products.html">Products</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li>Email: support@businessshowcase.local</li>
+            <li>Phone: +880 1700-000000</li>
+            <li>Location: Dhaka, Bangladesh</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Business Showcase Website &copy; 2026
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      if (!form) return;
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const subject = document.getElementById('contactSubject').value.trim();
+        const message = document.getElementById('contactMessage').value.trim();
+
+        if (!name || !email || !subject || !message) {
+          showMessage('contactMessageBox', 'Please fill in all fields before submitting.', 'error');
+          return;
+        }
+
+        showMessage(
+          'contactMessageBox',
+          'Thank you, ' + name + '! Your inquiry has been received.',
+          'success'
+        );
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

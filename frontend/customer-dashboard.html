@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard - Business Showcase Website</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">Business Showcase</a>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="accessDeniedBox" class="card hidden">
+      <h1>Access Denied</h1>
+      <p class="subtitle" id="accessDeniedText"></p>
+      <div class="actions-row">
+        <a href="/seller-dashboard.html" class="btn btn-primary">Go to Seller Dashboard</a>
+      </div>
+    </div>
+
+    <div id="dashboardContent" class="hidden">
+      <div class="card">
+        <h1>Welcome, <span id="customerName">Customer</span></h1>
+        <p class="subtitle">Customer Dashboard &mdash; Manage your account and explore featured shops.</p>
+
+        <div class="actions-row">
+          <a href="/customer-profile.html" class="btn btn-primary">View &amp; Edit My Profile</a>
+          <button type="button" id="dashboardLogoutBtn" class="btn btn-danger">Logout</button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h2>Account Summary</h2>
+          <ul class="info-list">
+            <li><span class="info-label">Full Name:</span> <span id="infoName"></span></li>
+            <li><span class="info-label">Email:</span> <span id="infoEmail"></span></li>
+            <li><span class="info-label">Account Type:</span> <span class="badge" id="infoRole"></span></li>
+            <li><span class="info-label">Member Since:</span> <span id="infoCreated"></span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Product Showcase</h2>
+          <p class="subtitle">
+            Explore products from registered shops, search by keyword, filter by category, and view seller details.
+          </p>
+          <div class="actions-row">
+            <a href="/products.html" class="btn btn-primary">Browse Products</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Business Showcase Website &copy; 2026
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/customer.js"></script>
+</body>
+</html>

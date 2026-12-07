@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Showcase Website - Multi-Vendor Marketplace</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">Business Showcase</a>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Discover Local Businesses &amp; Quality Products</h1>
+      <p class="subtitle">
+        Business Showcase Website connects independent sellers and customers on one clean, easy-to-use marketplace. Browse products, compare discounted deals, and explore verified shop profiles.
+      </p>
+
+      <div class="actions-row">
+        <a href="/products.html" class="btn btn-primary">Explore Products</a>
+
+        <span id="homeGuestActions" class="actions-row" style="margin-top: 0;">
+          <a href="/register.html" class="btn btn-secondary">Register as Customer or Seller</a>
+          <a href="/login.html" class="btn btn-secondary">Login</a>
+        </span>
+
+        <span id="homeUserActions" class="actions-row hidden" style="margin-top: 0;">
+          <a id="homeDashboardLink" href="/customer-dashboard.html" class="btn btn-secondary">Go to My Dashboard</a>
+        </span>
+      </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Featured Products</h2>
+        <a href="/products.html" class="btn btn-secondary btn-sm">View All Products</a>
+      </div>
+
+      <div id="featuredStatus" class="message-box"></div>
+      <div id="featuredProductsGrid" class="products-grid"></div>
+
+      <div id="featuredEmptyState" class="empty-state hidden">
+        <p>No products are available in the showcase yet. Registered sellers can add products from their dashboard.</p>
+      </div>
+    </section>
+
+    <!-- Product Categories Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Browse by Category</h2>
+      </div>
+
+      <div class="categories-grid">
+        <a href="/products.html?category=Electronics" class="category-card">
+          <h3>Electronics</h3>
+          <p>Gadgets, accessories, and everyday tech items.</p>
+        </a>
+        <a href="/products.html?category=Fashion%20%26%20Apparel" class="category-card">
+          <h3>Fashion &amp; Apparel</h3>
+          <p>Clothing, footwear, and lifestyle wear.</p>
+        </a>
+        <a href="/products.html?category=Home%20%26%20Living" class="category-card">
+          <h3>Home &amp; Living</h3>
+          <p>Decor, furnishings, and home essentials.</p>
+        </a>
+        <a href="/products.html?category=Books%20%26%20Stationery" class="category-card">
+          <h3>Books &amp; Stationery</h3>
+          <p>Study supplies, notebooks, and reading picks.</p>
+        </a>
+        <a href="/products.html?category=Crafts%20%26%20Handmade" class="category-card">
+          <h3>Crafts &amp; Handmade</h3>
+          <p>Unique artisan and locally crafted goods.</p>
+        </a>
+        <a href="/products.html?category=Food%20%26%20Beverages" class="category-card">
+          <h3>Food &amp; Beverages</h3>
+          <p>Snacks, specialty drinks, and pantry items.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Why Choose Us</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <h2>Multi-Vendor Shops</h2>
+          <p class="subtitle">
+            Each seller manages their own shop profile and product catalog independently from their dashboard.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Transparent Discounts</h2>
+          <p class="subtitle">
+            See original prices, discount percentages, and final prices calculated automatically on the server.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Direct Seller Info</h2>
+          <p class="subtitle">
+            Every product details page displays the seller's shop name, contact number, email, and address.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Business Showcase</h3>
+          <p>A multi-vendor university showcase platform built with HTML, CSS, JavaScript, Node.js, Express, and MongoDB Atlas.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/products.html">Products</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li>Email: support@businessshowcase.local</li>
+            <li>Phone: +880 1700-000000</li>
+            <li>Location: Dhaka, Bangladesh</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Business Showcase Website &copy; 2026
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/showcase.js"></script>
+</body>
+</html>
