@@ -128,7 +128,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 // Send logged-in user to the correct dashboard based on their role
 function redirectByRole(role) {
-  if (role === 'seller') {
+  if (role === 'admin') {
+    window.location.href = '/admin-dashboard.html';
+  } else if (role === 'seller') {
     window.location.href = '/seller-dashboard.html';
   } else {
     window.location.href = '/customer-dashboard.html';

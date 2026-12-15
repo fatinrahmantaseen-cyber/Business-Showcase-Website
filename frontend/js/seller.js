@@ -177,22 +177,218 @@ async function initSellerDashboard(session) {
 
     if (products.length === 0) {
       document.getElementById('dashboardProductsEmpty').classList.remove('hidden');
-      return;
+    } else {
+      const tbody = document.getElementById('dashboardProductsBody');
+      tbody.innerHTML = '';
+      products.forEach((product) => {
+        tbody.appendChild(renderProductRow(product, false));
+      });
+      document.getElementById('dashboardProductsTableWrap').classList.remove('hidden');
     }
-
-    const tbody = document.getElementById('dashboardProductsBody');
-    tbody.innerHTML = '';
-    products.forEach((product) => {
-      tbody.appendChild(renderProductRow(product, false));
-    });
-    document.getElementById('dashboardProductsTableWrap').classList.remove('hidden');
   } catch (error) {
     showMessage('dashboardProductsStatus', 'Could not load your products.', 'error');
   }
+
+  // Load enquiries and orders for this seller's own products
+  loadSellerDashboardEnquiries();
+  loadSellerDashboardOrders();
+}
+
+// Fetch and render enquiries belonging to the logged-in seller
+async function loadSellerDashboardEnquiries() {
+  const statusBox = document.getElementById('dashboardEnquiriesStatus');
+  const emptyBox = document.getElementById('dashboardEnquiriesEmpty');
+  const tableWrap = document.getElementById('dashboardEnquiriesTableWrap');
+  const tbody = document.getElementById('dashboardEnquiriesBody');
+  if (!tbody) return;
+
+  try {
+    const res = await fetch('/api/seller/enquiries', { credentials: 'include' });
+    const data = await res.json();
+
+    if (!res.ok) {
+      showMessage('dashboardEnquiriesStatus', data.message || 'Failed to load enquiries.', 'error');
+      return;
+    }
+
+    const enquiries = data.enquiries || [];
+    if (enquiries.length === 0) {
+      emptyBox.classList.remove('hidden');
+      return;
+    }
+
+    tbody.innerHTML = '';
+    enquiries.forEach((item) => {
+      const tr = document.createElement('tr');
+
+      const nameTd = document.createElement('td');
+      nameTd.textContent = item.customerName;
+      tr.appendChild(nameTd);
+
+      const contactTd = document.createElement('td');
+      contactTd.textContent = item.email + ' / ' + item.phone;
+      tr.appendChild(contactTd);
+
+      const prodTd = document.createElement('td');
+      prodTd.textContent = item.productId && item.productId.productName ? item.productId.productName : 'General';
+      tr.appendChild(prodTd);
+
+      const subjTd = document.createElement('td');
+      subjTd.textContent = item.subject;
+      tr.appendChild(subjTd);
+
+      const msgTd = document.createElement('td');
+      msgTd.textContent = item.message;
+      tr.appendChild(msgTd);
+
+      const statusTd = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = item.status || 'New';
+      statusTd.appendChild(badge);
+      tr.appendChild(statusTd);
+
+      const dateTd = document.createElement('td');
+      dateTd.textContent = new Date(item.createdAt).toLocaleDateString();
+      tr.appendChild(dateTd);
+
+      tbody.appendChild(tr);
+    });
+
+    tableWrap.classList.remove('hidden');
+  } catch (error) {
+    if (statusBox) {
+      showMessage('dashboardEnquiriesStatus', 'Could not load your enquiries.', 'error');
+    }
+  }
+}
+
+// Fetch and render orders belonging to the logged-in seller
+async function loadSellerDashboardOrders() {
+  const statusBox = document.getElementById('dashboardOrdersStatus');
+  const emptyBox = document.getElementById('dashboardOrdersEmpty');
+  const tableWrap = document.getElementById('dashboardOrdersTableWrap');
+  const tbody = document.getElementById('dashboardOrdersBody');
+  if (!tbody) return;
+
+  try {
+    const res = await fetch('/api/seller/orders', { credentials: 'include' });
+    const data = await res.json();
+
+    if (!res.ok) {
+      showMessage('dashboardOrdersStatus', data.message || 'Failed to load orders.', 'error');
+      return;
+    }
+
+    const orders = data.orders || [];
+    if (orders.length === 0) {
+      emptyBox.classList.remove('hidden');
+      return;
+    }
+
+    tbody.innerHTML = '';
+    orders.forEach((order) => {
+      const tr = document.createElement('tr');
+      const tdCust = document.createElement('td');
+      tdCust.textContent = order.customerName + ' (' + order.phone + ')';
+      const tdProd = document.createElement('td');
+      tdProd.textContent = order.productId && order.productId.productName ? order.productId.productName : 'Product';
+      const tdQty = document.createElement('td');
+      tdQty.textContent = order.quantity;
+      const tdTotal = document.createElement('td');
+      tdTotal.textContent = formatPrice(order.totalAmount);
+      const tdPay = document.createElement('td');
+      tdPay.textContent = order.payment ? order.payment.paymentStatus : 'Pending';
+
+      const tdStatus = document.createElement('td');
+      const sel = document.createElement('select');
+      ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'].forEach((st) => {
+        const opt = document.createElement('option');
+        opt.value = st;
+        opt.textContent = st;
+        sel.appendChild(opt);
+      });
+      sel.value = order.orderStatus;
+      sel.addEventListener('change', async () => {
+        const upRes = await fetch('/api/seller/orders/' + encodeURIComponent(order._id) + '/status', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ orderStatus: sel.value })
+        });
+        const upData = await upRes.json();
+        showMessage('dashboardOrdersStatus', upData.message, upRes.ok ? 'success' : 'error');
+      });
+      tdStatus.appendChild(sel);
+
+      tr.append(tdCust, tdProd, tdQty, tdTotal, tdPay, tdStatus);
+      tbody.appendChild(tr);
+    });
+
+    tableWrap.classList.remove('hidden');
+  } catch (error) {
+    if (statusBox) {
+      showMessage('dashboardOrdersStatus', 'Could not load your orders.', 'error');
+    }
+  }
+}
+
+// Add one specification input row (Name + Value + Remove)
+function addSpecificationRow(container, nameValue, valValue) {
+  if (!container) return;
+  const row = document.createElement('div');
+  row.className = 'spec-row';
+
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.className = 'spec-name';
+  nameInput.placeholder = 'Name (e.g. Color)';
+  nameInput.value = nameValue || '';
+
+  const valueInput = document.createElement('input');
+  valueInput.type = 'text';
+  valueInput.className = 'spec-value';
+  valueInput.placeholder = 'Value (e.g. Black)';
+  valueInput.value = valValue || '';
+
+  const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
+  removeBtn.className = 'btn btn-danger btn-sm';
+  removeBtn.textContent = 'Remove';
+  removeBtn.addEventListener('click', () => row.remove());
+
+  row.appendChild(nameInput);
+  row.appendChild(valueInput);
+  row.appendChild(removeBtn);
+  container.appendChild(row);
+}
+
+// Collect non-empty specifications from the container
+function collectSpecifications(container) {
+  if (!container) return [];
+  const rows = container.querySelectorAll('.spec-row');
+  const specs = [];
+  rows.forEach((row) => {
+    const name = row.querySelector('.spec-name').value.trim();
+    const value = row.querySelector('.spec-value').value.trim();
+    if (name || value) {
+      specs.push({ name, value });
+    }
+  });
+  return specs;
+}
+
+// Parse newline-separated gallery image URLs
+function parseGalleryImages(textareaEl) {
+  if (!textareaEl) return [];
+  return textareaEl.value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
 }
 
 // Initialize Add Product page
-function initAddProduct() {
+async function initAddProduct() {
   const container = document.getElementById('addProductContent');
   if (!container) return;
 
@@ -201,9 +397,15 @@ function initAddProduct() {
   const priceInput = document.getElementById('price');
   const discountInput = document.getElementById('discount');
   const previewEl = document.getElementById('finalPricePreview');
+  const galleryInput = document.getElementById('galleryImages');
+  const specsContainer = document.getElementById('specsContainer');
+  const addSpecBtn = document.getElementById('addSpecBtn');
 
-  populateCategorySelect(categorySelect, false);
+  await populateCategorySelect(categorySelect, false);
   bindFinalPricePreview(priceInput, discountInput, previewEl);
+  if (addSpecBtn) {
+    addSpecBtn.addEventListener('click', () => addSpecificationRow(specsContainer, '', ''));
+  }
   container.classList.remove('hidden');
 
   form.addEventListener('submit', async (event) => {
@@ -216,7 +418,9 @@ function initAddProduct() {
       category: categorySelect.value,
       price: priceInput.value,
       discount: discountInput.value === '' ? 0 : discountInput.value,
-      image: document.getElementById('image').value.trim()
+      image: document.getElementById('image').value.trim(),
+      galleryImages: parseGalleryImages(galleryInput),
+      specifications: collectSpecifications(specsContainer)
     };
 
     try {
@@ -235,6 +439,7 @@ function initAddProduct() {
 
       showMessage('messageBox', data.message, 'success');
       form.reset();
+      if (specsContainer) specsContainer.innerHTML = '';
       discountInput.value = 0;
       previewEl.textContent = 'Final Price Preview: ৳0';
     } catch (error) {
@@ -334,8 +539,14 @@ async function initEditProduct() {
   const priceInput = document.getElementById('price');
   const discountInput = document.getElementById('discount');
   const previewEl = document.getElementById('finalPricePreview');
+  const galleryInput = document.getElementById('galleryImages');
+  const specsContainer = document.getElementById('specsContainer');
+  const addSpecBtn = document.getElementById('addSpecBtn');
 
-  populateCategorySelect(categorySelect, false);
+  await populateCategorySelect(categorySelect, false);
+  if (addSpecBtn) {
+    addSpecBtn.addEventListener('click', () => addSpecificationRow(specsContainer, '', ''));
+  }
   showMessage('messageBox', 'Loading product...', 'info');
 
   try {
@@ -358,6 +569,13 @@ async function initEditProduct() {
     priceInput.value = product.price;
     discountInput.value = product.discount || 0;
     document.getElementById('image').value = product.image;
+    if (galleryInput && Array.isArray(product.galleryImages)) {
+      galleryInput.value = product.galleryImages.join('\n');
+    }
+    if (specsContainer && Array.isArray(product.specifications)) {
+      specsContainer.innerHTML = '';
+      product.specifications.forEach((s) => addSpecificationRow(specsContainer, s.name, s.value));
+    }
 
     bindFinalPricePreview(priceInput, discountInput, previewEl);
     form.classList.remove('hidden');
@@ -372,7 +590,9 @@ async function initEditProduct() {
         category: categorySelect.value,
         price: priceInput.value,
         discount: discountInput.value === '' ? 0 : discountInput.value,
-        image: document.getElementById('image').value.trim()
+        image: document.getElementById('image').value.trim(),
+        galleryImages: parseGalleryImages(galleryInput),
+        specifications: collectSpecifications(specsContainer)
       };
 
       try {

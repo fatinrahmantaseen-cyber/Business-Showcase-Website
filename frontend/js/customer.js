@@ -45,6 +45,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
 
       dashboardContent.classList.remove('hidden');
+      loadCustomerOrders();
     }
 
     // Populate and handle Customer Profile page
@@ -93,3 +94,83 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.location.href = '/login.html';
   }
 });
+
+// Load logged-in customer's orders and payment statuses
+async function loadCustomerOrders() {
+  const emptyBox = document.getElementById('customerOrdersEmpty');
+  const wrap = document.getElementById('customerOrdersTableWrap');
+  const tbody = document.getElementById('customerOrdersBody');
+  if (!tbody) return;
+
+  try {
+    const res = await fetch('/api/orders/my', { credentials: 'include' });
+    const data = await res.json();
+    if (!res.ok) return;
+
+    const orders = data.orders || [];
+    if (orders.length === 0) {
+      emptyBox.classList.remove('hidden');
+      return;
+    }
+
+    tbody.innerHTML = '';
+    orders.forEach((order) => {
+      const tr = document.createElement('tr');
+      const tdProd = document.createElement('td');
+      tdProd.textContent = order.productId && order.productId.productName ? order.productId.productName : 'Product';
+      const tdQty = document.createElement('td');
+      tdQty.textContent = order.quantity;
+      const tdTotal = document.createElement('td');
+      tdTotal.textContent = formatPrice(order.totalAmount);
+
+      const tdOrderStatus = document.createElement('td');
+      const oBadge = document.createElement('span');
+      oBadge.className = 'badge';
+      oBadge.textContent = order.orderStatus;
+      tdOrderStatus.appendChild(oBadge);
+
+      const pay = order.payment;
+      const tdPayStatus = document.createElement('td');
+      const pBadge = document.createElement('span');
+      pBadge.className = 'badge';
+      pBadge.textContent = pay ? pay.paymentStatus : 'Pending';
+      tdPayStatus.appendChild(pBadge);
+
+      const tdTx = document.createElement('td');
+      if (pay && pay.transactionId) {
+        tdTx.textContent = pay.transactionId;
+      } else {
+        const txInput = document.createElement('input');
+        txInput.type = 'text';
+        txInput.placeholder = 'Enter Tx ID';
+        txInput.style.maxWidth = '130px';
+        const txBtn = document.createElement('button');
+        txBtn.type = 'button';
+        txBtn.className = 'btn btn-primary btn-sm';
+        txBtn.style.marginLeft = '6px';
+        txBtn.textContent = 'Submit';
+        txBtn.addEventListener('click', async () => {
+          const txVal = txInput.value.trim();
+          if (!txVal) return;
+          const upRes = await fetch('/api/orders/' + encodeURIComponent(order._id) + '/payment', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ transactionId: txVal })
+          });
+          const upData = await upRes.json();
+          showMessage('customerOrdersMessage', upData.message, upRes.ok ? 'success' : 'error');
+          if (upRes.ok) loadCustomerOrders();
+        });
+        tdTx.append(txInput, txBtn);
+      }
+
+      tr.append(tdProd, tdQty, tdTotal, tdOrderStatus, tdPayStatus, tdTx);
+      tbody.appendChild(tr);
+    });
+
+    wrap.classList.remove('hidden');
+  } catch (error) {
+    // Ignore silently
+  }
+}

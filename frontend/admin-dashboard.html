@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Business Showcase Website</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">Business Showcase</a>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="accessDeniedBox" class="card hidden">
+      <h1>Access Denied</h1>
+      <p class="subtitle" id="accessDeniedText"></p>
+      <div class="actions-row">
+        <a href="/" class="btn btn-primary">Return Home</a>
+      </div>
+    </div>
+
+    <div id="adminDashboardContent" class="hidden">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h1>Admin Dashboard</h1>
+            <p class="subtitle" style="margin-bottom: 0;">Manage platform users, categories, products, and customer enquiries.</p>
+          </div>
+          <button type="button" id="adminLogoutBtn" class="btn btn-danger">Logout</button>
+        </div>
+      </div>
+
+      <div id="adminMessageBox" class="message-box"></div>
+
+      <!-- Statistics -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statUsers">0</div>
+          <div class="stat-label">Total Users (<span id="statCustomers">0</span> Customers / <span id="statSellers">0</span> Sellers)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statProducts">0</div>
+          <div class="stat-label">Total Products</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statEnquiries">0</div>
+          <div class="stat-label">Total Enquiries (<span id="statNewEnquiries">0</span> New)</div>
+        </div>
+      </div>
+
+      <!-- Customer & Product Enquiries Console -->
+      <div class="card">
+        <div class="section-header">
+          <h2>Customer &amp; Product Enquiries Console</h2>
+          <select id="enquiryStatusFilter" aria-label="Filter enquiries by status" style="max-width: 180px;">
+            <option value="">All Statuses</option>
+            <option value="New">New</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+        <div id="adminEnquiriesEmpty" class="empty-state hidden">
+          <p>No enquiries found.</p>
+        </div>
+        <div id="adminEnquiriesTableWrap" class="table-wrapper hidden">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Contact</th>
+                <th>Product</th>
+                <th>Subject &amp; Message</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="adminEnquiriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Category Management -->
+      <div class="card">
+        <h2>Category Management</h2>
+        <form id="addCategoryForm" class="filter-bar" style="margin-bottom: 16px;">
+          <input type="text" id="newCategoryName" placeholder="New category name" required>
+          <input type="text" id="newCategoryDesc" placeholder="Short description (optional)">
+          <button type="submit" class="btn btn-primary">Add Category</button>
+        </form>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminCategoriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- User Management -->
+      <div class="card">
+        <h2>User Management</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Joined</th>
+                <th>Change Role</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Product Management -->
+      <div class="card">
+        <h2>All Products</h2>
+        <div id="adminProductsEmpty" class="empty-state hidden">
+          <p>No products in the database.</p>
+        </div>
+        <div id="adminProductsTableWrap" class="table-wrapper hidden">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Seller</th>
+                <th>Final Price</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Order Management -->
+      <div class="card">
+        <h2>Order Management</h2>
+        <div id="adminOrdersEmpty" class="empty-state hidden">
+          <p>No orders placed yet.</p>
+        </div>
+        <div id="adminOrdersTableWrap" class="table-wrapper hidden">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Payment Management -->
+      <div class="card">
+        <h2>Payment Management</h2>
+        <div id="adminPaymentsEmpty" class="empty-state hidden">
+          <p>No payment records yet.</p>
+        </div>
+        <div id="adminPaymentsTableWrap" class="table-wrapper hidden">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order Customer</th>
+                <th>Method</th>
+                <th>Transaction ID</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="adminPaymentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Business Showcase Website &copy; 2026
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

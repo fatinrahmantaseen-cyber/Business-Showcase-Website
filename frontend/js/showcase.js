@@ -71,14 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const emptyState = document.getElementById('productsEmptyState');
     const statusBox = document.getElementById('productsStatus');
 
-    populateCategorySelect(categoryFilter, true);
-
-    // Check if URL has ?category=... (e.g. clicked from homepage category card)
     const urlParams = new URLSearchParams(window.location.search);
-    const initialCategory = urlParams.get('category');
-    if (initialCategory) {
-      categoryFilter.value = initialCategory;
-    }
+    const initialCategory = urlParams.get('category') || 'all';
 
     function applyFilters() {
       const params = {};
@@ -104,6 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
       applyFilters();
     });
 
-    applyFilters();
+    populateCategorySelect(categoryFilter, true, initialCategory).then(applyFilters);
   }
 });

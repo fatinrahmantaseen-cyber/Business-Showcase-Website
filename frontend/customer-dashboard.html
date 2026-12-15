@@ -55,6 +55,29 @@
           </div>
         </div>
       </div>
+
+      <div class="card">
+        <h2>My Orders &amp; Payments</h2>
+        <div id="customerOrdersMessage" class="message-box"></div>
+        <div id="customerOrdersEmpty" class="empty-state hidden">
+          <p>You have not placed any orders yet.</p>
+        </div>
+        <div id="customerOrdersTableWrap" class="table-wrapper hidden">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Order Status</th>
+                <th>Payment Status</th>
+                <th>Transaction ID</th>
+              </tr>
+            </thead>
+            <tbody id="customerOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </main>
 

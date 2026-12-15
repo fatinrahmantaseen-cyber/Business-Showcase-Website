@@ -521,6 +521,38 @@ textarea {
   background-color: #e2e8f0;
 }
 
+.gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.gallery-thumb {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 2px solid #cbd5e1;
+  cursor: pointer;
+  background-color: #e2e8f0;
+}
+
+.gallery-thumb.active {
+  border-color: #1d4ed8;
+}
+
+.spec-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.spec-row input {
+  flex: 1;
+}
+
 .seller-box {
   background-color: #f8fafc;
   border: 1px solid #cbd5e1;

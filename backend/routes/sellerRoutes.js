@@ -40,12 +40,42 @@ function validateProductInput(body) {
 
   const finalPrice = Number((price - (price * rawDiscount) / 100).toFixed(2));
 
+  // Validate optional galleryImages array
+  const rawGallery = Array.isArray(body.galleryImages) ? body.galleryImages : [];
+  const galleryImages = [];
+  for (const url of rawGallery) {
+    const cleanUrl = String(url || '').trim();
+    if (!cleanUrl) continue;
+    const validGalleryUrl =
+      cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://') || cleanUrl.startsWith('/');
+    if (!validGalleryUrl) {
+      return { error: 'Each gallery image URL must start with http://, https://, or /.' };
+    }
+    galleryImages.push(cleanUrl);
+  }
+
+  // Validate optional specifications array
+  const rawSpecs = Array.isArray(body.specifications) ? body.specifications : [];
+  const specifications = [];
+  for (const spec of rawSpecs) {
+    if (!spec) continue;
+    const specName = String(spec.name || '').trim();
+    const specValue = String(spec.value || '').trim();
+    if (!specName && !specValue) continue;
+    if (!specName || !specValue) {
+      return { error: 'Each specification must include both a name and a value.' };
+    }
+    specifications.push({ name: specName, value: specValue });
+  }
+
   return {
     data: {
       productName,
       description,
       category,
       image,
+      galleryImages,
+      specifications,
       price,
       discount: rawDiscount,
       finalPrice
@@ -200,6 +230,8 @@ router.put('/products/:id', async (req, res) => {
     product.description = validation.data.description;
     product.category = validation.data.category;
     product.image = validation.data.image;
+    product.galleryImages = validation.data.galleryImages;
+    product.specifications = validation.data.specifications;
     product.price = validation.data.price;
     product.discount = validation.data.discount;
     product.finalPrice = validation.data.finalPrice;

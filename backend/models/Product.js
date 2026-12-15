@@ -43,6 +43,16 @@ const productSchema = new mongoose.Schema({
     required: [true, 'Product image URL is required'],
     trim: true
   },
+  galleryImages: {
+    type: [String],
+    default: []
+  },
+  specifications: [
+    {
+      name: { type: String, required: true, trim: true },
+      value: { type: String, required: true, trim: true }
+    }
+  ],
   createdAt: {
     type: Date,
     default: Date.now

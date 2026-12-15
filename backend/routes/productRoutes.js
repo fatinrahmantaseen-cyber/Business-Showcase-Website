@@ -60,6 +60,8 @@ async function attachSellerInfo(products) {
       discount,
       finalPrice,
       image: product.image,
+      galleryImages: Array.isArray(product.galleryImages) ? product.galleryImages : [],
+      specifications: Array.isArray(product.specifications) ? product.specifications : [],
       createdAt: product.createdAt,
       seller: {
         name: user ? user.name : 'Seller',

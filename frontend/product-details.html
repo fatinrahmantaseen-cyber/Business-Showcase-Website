@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product Details - Business Showcase Website</title>
+  <meta name="description" content="View detailed product specifications, pricing, discounts, seller shop information, and place orders or send enquiries.">
+  <meta property="og:title" content="Product Details - Business Showcase Website">
+  <meta property="og:description" content="View detailed product specifications, pricing, discounts, and seller shop information.">
+  <meta property="og:type" content="product">
+  <meta property="og:url" content="https://business-showcase-website.onrender.com/product-details.html">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -25,6 +30,7 @@
       <div class="details-layout">
         <div>
           <img id="detailImage" class="details-image" src="" alt="Product image">
+          <div id="detailGallery" class="gallery-thumbs hidden"></div>
         </div>
 
         <div>
@@ -39,6 +45,11 @@
 
           <p id="detailDescription" class="subtitle" style="margin-top: 10px;"></p>
 
+          <div id="detailSpecsBox" class="seller-box hidden">
+            <h3>Specifications</h3>
+            <ul id="detailSpecsList" class="info-list"></ul>
+          </div>
+
           <div class="seller-box">
             <h3>Seller &amp; Shop Information</h3>
             <ul class="info-list">
@@ -50,8 +61,108 @@
               <li><span class="info-label">About Shop:</span> <span id="sellerDescription"></span></li>
             </ul>
           </div>
+
+          <div class="actions-row">
+            <button type="button" id="openOrderBtn" class="btn btn-primary">Place Order</button>
+            <button type="button" id="openEnquiryBtn" class="btn btn-secondary">Send Enquiry</button>
+          </div>
         </div>
       </div>
+    </div>
+
+    <div id="productOrderCard" class="card hidden">
+      <h2>Place Order</h2>
+      <p class="subtitle">Ordering: <strong id="orderProductContext"></strong></p>
+
+      <div id="orderMessageBox" class="message-box"></div>
+
+      <form id="productOrderForm">
+        <div class="dashboard-grid">
+          <div class="form-group">
+            <label for="orderName">Full Name</label>
+            <input type="text" id="orderName" required>
+          </div>
+          <div class="form-group">
+            <label for="orderEmail">Email Address</label>
+            <input type="email" id="orderEmail" required>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="form-group">
+            <label for="orderPhone">Phone Number</label>
+            <input type="tel" id="orderPhone" placeholder="e.g. 01700000000" required>
+          </div>
+          <div class="form-group">
+            <label for="orderQty">Quantity</label>
+            <input type="number" id="orderQty" min="1" step="1" value="1" required>
+          </div>
+        </div>
+
+        <div id="orderTotalPreview" class="price-preview">Total Amount: ৳0</div>
+
+        <div class="dashboard-grid">
+          <div class="form-group">
+            <label for="orderPaymentMethod">Payment Method</label>
+            <select id="orderPaymentMethod">
+              <option value="Manual Reference">Manual Reference (bKash/Nagad/Bank)</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderTransactionId">Transaction ID / Reference (Optional)</label>
+            <input type="text" id="orderTransactionId" placeholder="Leave blank if paying later">
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Confirm Order</button>
+          <button type="button" id="cancelOrderBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="productEnquiryCard" class="card hidden">
+      <h2>Send Product Enquiry</h2>
+      <p class="subtitle">Enquiring about: <strong id="enquiryProductContext"></strong></p>
+
+      <div id="enquiryMessageBox" class="message-box"></div>
+
+      <form id="productEnquiryForm">
+        <div class="dashboard-grid">
+          <div class="form-group">
+            <label for="enquiryName">Your Name</label>
+            <input type="text" id="enquiryName" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="enquiryEmail">Email Address</label>
+            <input type="email" id="enquiryEmail" placeholder="Enter your email" required>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="form-group">
+            <label for="enquiryPhone">Phone Number</label>
+            <input type="tel" id="enquiryPhone" placeholder="e.g. 01700000000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="enquirySubject">Subject</label>
+            <input type="text" id="enquirySubject" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="enquiryMessage">Message</label>
+          <textarea id="enquiryMessage" placeholder="Ask about availability, specifications, or delivery..." required></textarea>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Submit Enquiry</button>
+          <button type="button" id="cancelEnquiryBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
     </div>
   </main>
 

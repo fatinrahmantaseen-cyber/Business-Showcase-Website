@@ -1,5 +1,5 @@
-// Shared product categories across Showcase and Seller forms
-const PRODUCT_CATEGORIES = [
+// Fallback categories only used if /api/categories cannot be reached
+const FALLBACK_CATEGORIES = [
   'Electronics',
   'Fashion & Apparel',
   'Home & Living',
@@ -43,8 +43,8 @@ function clearMessage(elementId) {
   box.className = 'message-box';
 }
 
-// Populate a <select> dropdown with the standard categories
-function populateCategorySelect(selectEl, includeAllOption) {
+// Populate a <select> dropdown dynamically from GET /api/categories
+async function populateCategorySelect(selectEl, includeAllOption, selectedValue) {
   if (!selectEl) return;
   selectEl.innerHTML = '';
 
@@ -60,12 +60,27 @@ function populateCategorySelect(selectEl, includeAllOption) {
     selectEl.appendChild(placeholder);
   }
 
-  PRODUCT_CATEGORIES.forEach((cat) => {
+  let categoryNames = FALLBACK_CATEGORIES;
+  try {
+    const res = await fetch('/api/categories');
+    const data = await res.json();
+    if (res.ok && Array.isArray(data.categories) && data.categories.length > 0) {
+      categoryNames = data.categories.map((c) => c.name);
+    }
+  } catch (error) {
+    // Keep fallback categories if network fails
+  }
+
+  categoryNames.forEach((cat) => {
     const opt = document.createElement('option');
     opt.value = cat;
     opt.textContent = cat;
     selectEl.appendChild(opt);
   });
+
+  if (selectedValue) {
+    selectEl.value = selectedValue;
+  }
 }
 
 // Build a clean product card DOM element safely (shared by Homepage and Showcase)
@@ -213,10 +228,16 @@ async function setupNavbar() {
     homeGuestActions.classList.add('hidden');
     homeUserActions.classList.remove('hidden');
     homeDashboardLink.href =
-      user.role === 'seller' ? '/seller-dashboard.html' : '/customer-dashboard.html';
+      user.role === 'admin'
+        ? '/admin-dashboard.html'
+        : user.role === 'seller'
+          ? '/seller-dashboard.html'
+          : '/customer-dashboard.html';
   }
 
-  if (user.role === 'customer') {
+  if (user.role === 'admin') {
+    addLink('/admin-dashboard.html', 'Admin Dashboard');
+  } else if (user.role === 'customer') {
     addLink('/customer-dashboard.html', 'Dashboard');
     addLink('/customer-profile.html', 'My Profile');
   } else if (user.role === 'seller') {

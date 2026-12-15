@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us - Business Showcase Website</title>
+  <meta name="description" content="Contact Business Showcase Website or send a product enquiry directly to our support team and sellers.">
+  <meta property="og:title" content="Contact Us - Business Showcase Website">
+  <meta property="og:description" content="Send a general inquiry or product-specific question to Business Showcase Website.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://business-showcase-website.onrender.com/contact.html">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -31,6 +36,18 @@
           <div class="form-group">
             <label for="contactEmail">Email Address</label>
             <input type="email" id="contactEmail" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contactPhone">Phone Number</label>
+            <input type="tel" id="contactPhone" placeholder="e.g. 01700000000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contactProduct">Product (Optional)</label>
+            <select id="contactProduct">
+              <option value="">General Enquiry (No specific product)</option>
+            </select>
           </div>
 
           <div class="form-group">
@@ -92,31 +109,6 @@
   </footer>
 
   <script src="/js/common.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const form = document.getElementById('contactForm');
-      if (!form) return;
-
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const name = document.getElementById('contactName').value.trim();
-        const email = document.getElementById('contactEmail').value.trim();
-        const subject = document.getElementById('contactSubject').value.trim();
-        const message = document.getElementById('contactMessage').value.trim();
-
-        if (!name || !email || !subject || !message) {
-          showMessage('contactMessageBox', 'Please fill in all fields before submitting.', 'error');
-          return;
-        }
-
-        showMessage(
-          'contactMessageBox',
-          'Thank you, ' + name + '! Your inquiry has been received.',
-          'success'
-        );
-        form.reset();
-      });
-    });
-  </script>
+  <script src="/js/contact.js"></script>
 </body>
 </html>

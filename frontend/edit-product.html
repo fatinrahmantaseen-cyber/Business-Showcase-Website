@@ -58,8 +58,19 @@
         <div id="finalPricePreview" class="price-preview">Final Price Preview: ৳0</div>
 
         <div class="form-group">
-          <label for="image">Product Image URL</label>
+          <label for="image">Main Product Image URL</label>
           <input type="url" id="image" required>
+        </div>
+
+        <div class="form-group">
+          <label for="galleryImages">Gallery Image URLs (Optional, one URL per line)</label>
+          <textarea id="galleryImages" placeholder="https://example.com/image-2.jpg"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Product Specifications (Optional)</label>
+          <div id="specsContainer"></div>
+          <button type="button" id="addSpecBtn" class="btn btn-secondary btn-sm">+ Add Specification</button>
         </div>
 
         <div class="actions-row">

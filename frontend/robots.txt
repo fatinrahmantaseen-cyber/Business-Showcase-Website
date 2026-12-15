@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /admin-dashboard.html
+Disallow: /customer-dashboard.html
+Disallow: /customer-profile.html
+Disallow: /seller-dashboard.html
+Disallow: /seller-profile.html
+Disallow: /add-product.html
+Disallow: /edit-product.html
+Disallow: /manage-products.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /api/
+
+Sitemap: https://business-showcase-website.onrender.com/sitemap.xml
