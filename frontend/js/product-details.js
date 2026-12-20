@@ -115,6 +115,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const orderQtyInput = document.getElementById('orderQty');
     const orderTotalPreview = document.getElementById('orderTotalPreview');
 
+    const productTitle = product.productName || product.category || 'Product';
+
     if (openOrderBtn && orderCard && orderForm) {
       document.getElementById('orderProductContext').textContent = productTitle;
 
@@ -192,7 +194,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     const enquiryCard = document.getElementById('productEnquiryCard');
     const enquiryForm = document.getElementById('productEnquiryForm');
     const enquirySubject = document.getElementById('enquirySubject');
-    const productTitle = product.productName || product.category || 'Product';
 
     if (openEnquiryBtn && enquiryCard && enquiryForm) {
       document.getElementById('enquiryProductContext').textContent = productTitle;

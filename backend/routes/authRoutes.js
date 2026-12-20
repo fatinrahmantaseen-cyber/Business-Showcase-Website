@@ -155,11 +155,11 @@ router.post('/login', async (req, res) => {
       { expiresIn: '1d' }
     );
 
-    // Store token in an HTTP-only cookie configured for local HTTP development
+    // Store token in an HTTP-only cookie (secure in production HTTPS)
     res.cookie('token', token, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: false,
+      secure: process.env.NODE_ENV === 'production',
       maxAge: 24 * 60 * 60 * 1000
     });
 
@@ -184,7 +184,8 @@ router.post('/login', async (req, res) => {
 router.post('/logout', (req, res) => {
   res.clearCookie('token', {
     httpOnly: true,
-    sameSite: 'lax'
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production'
   });
 
   return res.json({ message: 'Logged out successfully.' });
