@@ -195,6 +195,11 @@ router.post('/initiate', protect, requireRole('customer'), async (req, res) => {
     const gatewayData = await gatewayRes.json();
 
     if (!gatewayRes.ok || gatewayData.status !== 'SUCCESS' || !gatewayData.GatewayPageURL) {
+      console.error('SSLCommerz initiate gateway error:', {
+        httpStatus: gatewayRes.status,
+        gatewayStatus: gatewayData && gatewayData.status,
+        failedreason: gatewayData && gatewayData.failedreason
+      });
       return res.status(502).json({
         message: gatewayData.failedreason || 'Unable to initiate SSLCommerz payment session.'
       });
@@ -205,6 +210,10 @@ router.post('/initiate', protect, requireRole('customer'), async (req, res) => {
       transactionId: tranId
     });
   } catch (error) {
+    console.error('Payment initiate error:', {
+      name: error && error.name,
+      message: error && error.message
+    });
     return res.status(500).json({ message: 'Failed to initiate online payment.' });
   }
 });
