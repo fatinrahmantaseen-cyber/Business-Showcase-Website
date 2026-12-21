@@ -1,0 +1,131 @@
+============================================================
+           AI USAGE DECLARATION
+============================================================
+
+Name: Fatin Rahman Taseen
+Student ID: 22299002
+Project : Business Showcase Website
+Date: 22/12/26
+
+------------------------------------------------------------
+1. AI TOOLS USED (check all that apply)
+------------------------------------------------------------
+[ ] None
+[✔] ChatGPT
+[ ] GitHub Copilot
+[✔] Google Gemini
+[✔] Claude
+[ ] Cursor
+[ ] Other: ________________
+
+------------------------------------------------------------
+2. PURPOSE OF AI USE (check all that apply)
+------------------------------------------------------------
+[✔] Learning/understanding concepts
+[✔] Debugging my code 
+[✔] Generating code snippets
+[✔] Writing text content
+[✔] Design/styling ideas
+[✔] Image generation
+[ ] Other: ________________
+
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
+I used AI as a supporting tool throughout the development of my Business Showcase Website project. I mainly used it for guidance, ideas, and step-by-step instructions to understand how to structure and improve the website. I also took AI assistance to identify and fix coding errors, understand backend and frontend integration and improve the overall the project. I used AI guidance to implement features such as user registration and login, customer and seller dashboards, product management, shopping cart, order management, and online payment integration using SSLCommerz and shurjoPay. I also received help with database design, MongoDB integration, admin functionalities, payment history management, and adding a delivery address option during checkout. AI helped me simplify code, troubleshoot errors, improve the user interface, and understand how different parts of the system work together. However, I reviewed and tested the implemented features to ensure they worked correctly.
+
+
+
+
+
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+List specific files/sections where AI helped significantly:
+
+File: backend/routes/authRoutes.js
+Section: User registration, login, authentication, and role-based access control.
+
+File: backend/routes/paymentGatewayRoutes.js
+Section: SSLCommerz and shurjoPay payment gateway integration, transaction verification, and payment callbacks.
+
+File: backend/routes/orderRoutes.js
+Section: Combined checkout, order creation, order cancellation, and delivery address handling.
+
+File: backend/routes/adminRoutes.js
+Section: Admin payment management, payment archive and unarchive functionality.
+
+File: backend/models/Payment.js
+Section: Payment data structure, transaction history, and payment archive management.
+
+File: frontend/js/checkout.js
+Section: Shopping cart checkout process, customer information, and delivery address submission.
+
+File: frontend/js/customer.js
+Section: Customer dashboard, order history, payment status, and archived order visibility.
+
+File: frontend/js/seller.js
+Section: Seller dashboard, order management, and delivery address display.
+
+File: frontend/js/admin.js
+Section: Admin dashboard, payment history filtering, and archive/unarchive actions.
+
+File: backend/models/Order.js
+Section: Order data structure and delivery address storage.
+
+------------------------------------------------------------
+5. DECLARATION
+------------------------------------------------------------
+I declare that:
+- This disclosure is complete and accurate
+- I understand all code in my submission
+- I can explain and modify my work if asked
+- I take full responsibility for my submission
+
+------------------------------------------------------------
+Help me understand the project requirements and plan the Business Showcase Website step by step.
+
+What technologies and tools should I use to develop the frontend, backend, and database?
+
+How can I design and implement user registration, login, authentication, and role-based access for customers, sellers, and admins?
+
+How can I connect the Node.js and Express backend with MongoDB Atlas?
+
+How can I create customer and seller dashboards with their respective functionalities?
+
+How can I implement product management, including adding, updating, displaying, and managing products?
+
+How can I implement a shopping cart and checkout system?
+
+How can I integrate SSLCommerz and shurjoPay payment gateways into my website?
+
+How can I handle payment verification, transaction history, payment retries, and order cancellation securely?
+
+How can I implement combined checkout for multiple sellers?
+
+How can I add a Delivery Address field to the checkout form and save it with each order?
+
+How can I create an Admin Dashboard to manage users, products, categories, orders, and payments?
+
+How can I add an Archive and Unarchive feature for payment records without deleting database records?
+
+How can I hide archived orders from the customer dashboard while keeping other order details visible?
+
+Help me identify and fix errors in my frontend, backend, and MongoDB integration.
+
+How can I test all project functionalities and fix errors without affecting existing features?
+
+How can I deploy my Node.js and MongoDB project using Render?
+
+How can I push my project to GitHub and update the latest changes?
+
+How can I find and share the hosted URL of my website?
+
+
+Signature: TASEEN
+Date: 21/12/26
+
+============================================================
+Save as: docs/AI_Declaration.txt
+============================================================
+
