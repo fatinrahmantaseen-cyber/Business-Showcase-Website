@@ -210,9 +210,24 @@ router.post('/initiate', protect, requireRole('customer'), async (req, res) => {
       transactionId: tranId
     });
   } catch (error) {
+    const c = error && error.cause;
+    const nc = c && c.cause;
     console.error('Payment initiate error:', {
       name: error && error.name,
-      message: error && error.message
+      message: error && error.message,
+      cause: c
+        ? {
+            name: c.name,
+            message: c.message,
+            code: c.code,
+            errno: c.errno,
+            syscall: c.syscall,
+            hostname: c.hostname,
+            nestedCause: nc
+              ? { name: nc.name, message: nc.message, code: nc.code }
+              : undefined
+          }
+        : undefined
     });
     return res.status(500).json({ message: 'Failed to initiate online payment.' });
   }
