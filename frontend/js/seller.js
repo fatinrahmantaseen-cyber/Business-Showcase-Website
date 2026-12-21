@@ -291,6 +291,13 @@ async function loadSellerDashboardOrders() {
       const tr = document.createElement('tr');
       const tdCust = document.createElement('td');
       tdCust.textContent = order.customerName + ' (' + order.phone + ')';
+      if (order.deliveryAddress) {
+        const addrDiv = document.createElement('div');
+        addrDiv.style.fontSize = '0.8rem';
+        addrDiv.style.color = '#6b7280';
+        addrDiv.textContent = order.deliveryAddress;
+        tdCust.appendChild(addrDiv);
+      }
       const tdProd = document.createElement('td');
       tdProd.textContent = order.productId && order.productId.productName ? order.productId.productName : 'Product';
       const tdQty = document.createElement('td');

@@ -51,6 +51,10 @@ const paymentSchema = new mongoose.Schema(
       enum: ['Pending', 'Submitted', 'Verified', 'Rejected', 'Refunded'],
       default: 'Pending'
     },
+    isArchived: {
+      type: Boolean,
+      default: false
+    },
     attempts: [
       {
         transactionId: { type: String, required: true },

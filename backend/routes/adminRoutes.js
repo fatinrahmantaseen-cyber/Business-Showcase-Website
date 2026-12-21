@@ -261,16 +261,52 @@ router.put('/orders/:id/status', async (req, res) => {
   }
 });
 
-// GET /api/admin/payments - View all payments
+// GET /api/admin/payments - View payments (filterable by archived=false|true|all)
 router.get('/payments', async (req, res) => {
   try {
-    const payments = await Payment.find()
+    const archivedParam = String(req.query.archived || 'false').trim().toLowerCase();
+    let filter = { isArchived: { $ne: true } };
+    if (archivedParam === 'true') {
+      filter = { isArchived: true };
+    } else if (archivedParam === 'all') {
+      filter = {};
+    }
+
+    const payments = await Payment.find(filter)
       .populate('orderId', 'customerName totalAmount orderStatus')
       .sort({ createdAt: -1 });
     return res.json({ payments });
   } catch (error) {
     console.error('Admin payments error:', error.message);
     return res.status(500).json({ message: 'Failed to load payments.' });
+  }
+});
+
+// PUT /api/admin/payments/:id/archive - Archive or unarchive a payment without deleting it
+router.put('/payments/:id/archive', async (req, res) => {
+  try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid payment ID.' });
+    }
+
+    if (typeof req.body.isArchived !== 'boolean') {
+      return res.status(400).json({ message: 'isArchived must be a boolean.' });
+    }
+
+    const payment = await Payment.findById(req.params.id);
+    if (!payment) {
+      return res.status(404).json({ message: 'Payment not found.' });
+    }
+
+    payment.isArchived = req.body.isArchived;
+    await payment.save();
+    return res.json({
+      message: payment.isArchived ? 'Payment archived.' : 'Payment unarchived.',
+      payment
+    });
+  } catch (error) {
+    console.error('Admin payment archive error:', error.message);
+    return res.status(500).json({ message: 'Failed to update payment archive status.' });
   }
 });
 

@@ -34,6 +34,11 @@ const orderSchema = new mongoose.Schema(
       required: [true, 'Phone number is required'],
       trim: true
     },
+    deliveryAddress: {
+      type: String,
+      trim: true,
+      default: ''
+    },
     quantity: {
       type: Number,
       required: [true, 'Quantity is required'],

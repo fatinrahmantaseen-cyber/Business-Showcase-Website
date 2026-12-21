@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       customerName: document.getElementById('checkoutName').value.trim(),
       email: document.getElementById('checkoutEmail').value.trim(),
       phone: document.getElementById('checkoutPhone').value.trim(),
+      deliveryAddress: document.getElementById('checkoutAddress').value.trim(),
       paymentMethod,
       transactionId: document.getElementById('checkoutTransactionId').value.trim(),
       items: cart.map((i) => ({ productId: i.productId, quantity: i.quantity }))

@@ -278,6 +278,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   loadProducts();
   loadOrders();
   loadPayments();
+
+  const paymentFilter = document.getElementById('adminPaymentFilter');
+  if (paymentFilter) {
+    paymentFilter.addEventListener('change', () => loadPayments());
+  }
 });
 
 async function loadOrders() {
@@ -339,7 +344,9 @@ async function loadOrders() {
 }
 
 async function loadPayments() {
-  const res = await fetch('/api/admin/payments', { credentials: 'include' });
+  const filterEl = document.getElementById('adminPaymentFilter');
+  const archived = filterEl ? filterEl.value : 'false';
+  const res = await fetch('/api/admin/payments?archived=' + encodeURIComponent(archived), { credentials: 'include' });
   const data = await res.json();
   const tbody = document.getElementById('adminPaymentsBody');
   const emptyBox = document.getElementById('adminPaymentsEmpty');
@@ -391,7 +398,27 @@ async function loadPayments() {
 
     const tdDate = document.createElement('td');
     tdDate.textContent = new Date(p.createdAt).toLocaleDateString();
-    tr.append(tdCust, tdMethod, tdTx, tdAmt, tdStatus, tdDate);
+
+    const tdAction = document.createElement('td');
+    const archiveBtn = document.createElement('button');
+    archiveBtn.type = 'button';
+    archiveBtn.className = 'btn btn-secondary btn-sm';
+    const nextArchived = !p.isArchived;
+    archiveBtn.textContent = p.isArchived ? 'Unarchive' : 'Archive';
+    archiveBtn.addEventListener('click', async () => {
+      const r = await fetch('/api/admin/payments/' + encodeURIComponent(p._id) + '/archive', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ isArchived: nextArchived })
+      });
+      const d = await r.json();
+      showMessage('adminMessageBox', d.message, r.ok ? 'success' : 'error');
+      if (r.ok) loadPayments();
+    });
+    tdAction.appendChild(archiveBtn);
+
+    tr.append(tdCust, tdMethod, tdTx, tdAmt, tdStatus, tdDate, tdAction);
     tbody.appendChild(tr);
   });
 }

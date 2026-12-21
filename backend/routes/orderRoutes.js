@@ -14,7 +14,7 @@ function isValidEmail(email) {
 }
 
 // Attach payment info to a list of orders
-async function attachPayments(orders) {
+async function attachPayments(orders, { hideArchived = false } = {}) {
   if (!orders.length) return [];
   const orderIds = orders.map((o) => o._id);
   const payments = await Payment.find({
@@ -30,7 +30,12 @@ async function attachPayments(orders) {
 
   return orders.map((order) => {
     const obj = order.toObject();
-    obj.payment = paymentMap.get(order._id.toString()) || null;
+    const matched = paymentMap.get(order._id.toString()) || null;
+    if (hideArchived && matched && matched.isArchived) {
+      obj.payment = { isArchived: true, paymentStatus: 'Archived' };
+    } else {
+      obj.payment = matched;
+    }
     return obj;
   });
 }
@@ -122,12 +127,13 @@ router.post('/orders/checkout', protect, requireRole('customer'), async (req, re
     const customerName = String(req.body.customerName || '').trim();
     const email = String(req.body.email || '').trim().toLowerCase();
     const phone = String(req.body.phone || '').trim();
+    const deliveryAddress = String(req.body.deliveryAddress || '').trim();
     const paymentMethod = String(req.body.paymentMethod || 'SSLCommerz Sandbox').trim() || 'SSLCommerz Sandbox';
     const transactionId = String(req.body.transactionId || '').trim();
     const items = Array.isArray(req.body.items) ? req.body.items : [];
 
-    if (!customerName || !email || !phone) {
-      return res.status(400).json({ message: 'Customer name, email, and phone are required.' });
+    if (!customerName || !email || !phone || !deliveryAddress) {
+      return res.status(400).json({ message: 'Customer name, email, phone, and delivery address are required.' });
     }
     if (!isValidEmail(email)) {
       return res.status(400).json({ message: 'Please enter a valid email address.' });
@@ -180,6 +186,7 @@ router.post('/orders/checkout', protect, requireRole('customer'), async (req, re
         customerName,
         email,
         phone,
+        deliveryAddress,
         quantity: entry.quantity,
         unitPrice: entry.unitPrice,
         totalAmount: entry.itemTotal,
@@ -226,8 +233,9 @@ router.get('/orders/my', protect, requireRole('customer'), async (req, res) => {
       .populate('productId', 'productName category image')
       .sort({ createdAt: -1 });
 
-    const ordersWithPayments = await attachPayments(orders);
-    return res.json({ orders: ordersWithPayments });
+    const ordersWithPayments = await attachPayments(orders, { hideArchived: true });
+    const visibleOrders = ordersWithPayments.filter((o) => !(o.payment && o.payment.isArchived));
+    return res.json({ orders: visibleOrders });
   } catch (error) {
     console.error('Get customer orders error:', error.message);
     return res.status(500).json({ message: 'Failed to load your orders.' });
@@ -288,8 +296,9 @@ router.get('/seller/orders', protect, requireRole('seller'), async (req, res) =>
       .populate('productId', 'productName category')
       .sort({ createdAt: -1 });
 
-    const ordersWithPayments = await attachPayments(orders);
-    return res.json({ orders: ordersWithPayments });
+    const ordersWithPayments = await attachPayments(orders, { hideArchived: true });
+    const visibleOrders = ordersWithPayments.filter((o) => !(o.payment && o.payment.isArchived));
+    return res.json({ orders: visibleOrders });
   } catch (error) {
     console.error('Get seller orders error:', error.message);
     return res.status(500).json({ message: 'Failed to load seller orders.' });

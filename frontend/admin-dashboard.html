@@ -171,9 +171,16 @@
 
       <!-- Payment Management -->
       <div class="card">
-        <h2>Payment Management</h2>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+          <h2>Payment Management</h2>
+          <select id="adminPaymentFilter" aria-label="Filter payments" style="max-width: 180px;">
+            <option value="false">Active Payments</option>
+            <option value="true">Archived Payments</option>
+            <option value="all">All Payments</option>
+          </select>
+        </div>
         <div id="adminPaymentsEmpty" class="empty-state hidden">
-          <p>No payment records yet.</p>
+          <p>No payment records found.</p>
         </div>
         <div id="adminPaymentsTableWrap" class="table-wrapper hidden">
           <table class="data-table">
@@ -185,6 +192,7 @@
                 <th>Amount</th>
                 <th>Status</th>
                 <th>Date</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody id="adminPaymentsBody"></tbody>

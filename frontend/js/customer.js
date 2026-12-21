@@ -123,7 +123,7 @@ async function loadCustomerOrders() {
     const groups = new Map();
     orders.forEach((order) => {
       const pay = order.payment;
-      if (pay && Array.isArray(pay.orderIds) && pay.orderIds.length > 1) {
+      if (pay && !pay.isArchived && Array.isArray(pay.orderIds) && pay.orderIds.length > 1) {
         const key = pay._id;
         if (!groups.has(key)) groups.set(key, { payment: pay, orders: [] });
         groups.get(key).orders.push(order);
@@ -218,7 +218,8 @@ async function loadCustomerOrders() {
       tdTotal.textContent = formatPrice(order.totalAmount);
 
       const pay = order.payment;
-      const payStatusVal = pay ? pay.paymentStatus : 'Pending';
+      const isArchivedPay = Boolean(pay && pay.isArchived);
+      const payStatusVal = isArchivedPay ? 'Archived' : (pay ? pay.paymentStatus : 'Pending');
 
       const tdOrderStatus = document.createElement('td');
       const oBadge = document.createElement('span');
@@ -240,7 +241,9 @@ async function loadCustomerOrders() {
       tdOrderStatus.appendChild(oBadge);
 
       let statusHint = '';
-      if (order.orderStatus === 'Delivered') {
+      if (isArchivedPay) {
+        statusHint = 'Payment history is hidden by admin.';
+      } else if (order.orderStatus === 'Delivered') {
         statusHint = 'Your order has been delivered successfully.';
       } else if (order.orderStatus === 'Shipped') {
         statusHint = 'Your order has been shipped.';
@@ -265,6 +268,9 @@ async function loadCustomerOrders() {
       if (payStatusVal === 'Verified') {
         pBadge.style.backgroundColor = '#dcfce7';
         pBadge.style.color = '#166534';
+      } else if (isArchivedPay) {
+        pBadge.style.backgroundColor = '#e5e7eb';
+        pBadge.style.color = '#374151';
       } else if (payStatusVal === 'Rejected' || payStatusVal === 'Failed') {
         pBadge.style.backgroundColor = '#fee2e2';
         pBadge.style.color = '#991b1b';
@@ -275,7 +281,9 @@ async function loadCustomerOrders() {
       tdPayStatus.appendChild(pBadge);
 
       const tdTx = document.createElement('td');
-      if (pay && pay.transactionId) {
+      if (isArchivedPay) {
+        tdTx.textContent = 'Hidden by admin';
+      } else if (pay && pay.transactionId) {
         tdTx.textContent = pay.transactionId;
       } else {
         const txInput = document.createElement('input');
@@ -303,7 +311,7 @@ async function loadCustomerOrders() {
         tdTx.append(txInput, txBtn);
       }
 
-      if ((!pay || pay.paymentStatus !== 'Verified') && order.orderStatus !== 'Cancelled') {
+      if (!isArchivedPay && (!pay || pay.paymentStatus !== 'Verified') && order.orderStatus !== 'Cancelled') {
         const payOnlineBtn = document.createElement('button');
         payOnlineBtn.type = 'button';
         payOnlineBtn.className = 'btn btn-secondary btn-sm';
@@ -333,7 +341,7 @@ async function loadCustomerOrders() {
         tdTx.appendChild(payOnlineBtn);
       }
 
-      if (order.orderStatus === 'Pending' && (!pay || pay.paymentStatus !== 'Verified')) {
+      if (!isArchivedPay && order.orderStatus === 'Pending' && (!pay || pay.paymentStatus !== 'Verified')) {
         const cancelBtn = document.createElement('button');
         cancelBtn.type = 'button';
         cancelBtn.className = 'btn btn-secondary btn-sm';
