@@ -18,6 +18,7 @@ const enquiryRoutes = require('./routes/enquiryRoutes');
 const { router: categoryRoutes, seedDefaultCategories } = require('./routes/categoryRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const orderRoutes = require('./routes/orderRoutes');
+const paymentGatewayRoutes = require('./routes/paymentGatewayRoutes');
 
 // Initialize Express
 const app = express();
@@ -41,6 +42,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/seller', sellerRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/payment-gateway', paymentGatewayRoutes);
 app.use('/api', orderRoutes);
 app.use('/api', enquiryRoutes);
 

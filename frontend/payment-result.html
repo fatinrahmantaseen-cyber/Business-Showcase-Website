@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Result | Business Showcase</title>
+  <meta name="description" content="Payment transaction result for your Business Showcase order." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand">Business Showcase</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/index.html">Home</a>
+        <a href="/products.html">Products</a>
+        <a href="/customer-dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="card" style="max-width: 600px; margin: 2rem auto; text-align: center;">
+      <h1 id="resultTitle">Payment Status</h1>
+      <p id="resultMessage" style="margin: 1rem 0;">Checking payment details...</p>
+      <p id="resultMeta" class="text-muted" style="margin-bottom: 1.5rem;"></p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/customer-dashboard.html" class="btn btn-primary">Go to Customer Dashboard</a>
+        <a href="/products.html" class="btn btn-secondary">Continue Shopping</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const status = params.get('status');
+      const tranId = params.get('tran_id');
+      const orderId = params.get('order_id');
+
+      const titleEl = document.getElementById('resultTitle');
+      const msgEl = document.getElementById('resultMessage');
+      const metaEl = document.getElementById('resultMeta');
+
+      if (status === 'success') {
+        titleEl.textContent = 'Payment Verified';
+        msgEl.textContent = 'Thank you! Your online payment has been verified.';
+        msgEl.style.color = '#15803d';
+      } else if (status === 'cancel') {
+        titleEl.textContent = 'Payment Cancelled';
+        msgEl.textContent = 'You cancelled the online payment. Your order remains pending.';
+        msgEl.style.color = '#b45309';
+      } else {
+        titleEl.textContent = 'Payment Failed';
+        msgEl.textContent = 'The online payment could not be completed or verified.';
+        msgEl.style.color = '#b91c1c';
+      }
+
+      const parts = [];
+      if (tranId) parts.push('Transaction ID: ' + tranId);
+      if (orderId) parts.push('Order ID: ' + orderId);
+      metaEl.textContent = parts.join(' | ');
+    })();
+  </script>
+</body>
+</html>

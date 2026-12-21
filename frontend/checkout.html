@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Business Showcase</title>
+  <meta name="description" content="Complete your combined multi-seller checkout." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand">Business Showcase</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/index.html">Home</a>
+        <a href="/products.html">Products</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/customer-dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="card" style="max-width: 820px; margin: 0 auto;">
+      <h1>Combined Checkout</h1>
+      <div id="checkoutMessageBox" class="message-box hidden" style="margin-top: 1rem;"></div>
+
+      <div id="checkoutItemsBox" style="margin-top: 1.5rem;">
+        <h2>Order Summary</h2>
+        <ul id="checkoutItemsList" style="list-style: none; padding: 0; margin: 1rem 0;"></ul>
+        <h3 id="checkoutGrandTotal">Grand Total: ৳0.00</h3>
+      </div>
+
+      <form id="checkoutForm" style="margin-top: 1.5rem;">
+        <div class="dashboard-grid">
+          <div class="form-group">
+            <label for="checkoutName">Full Name</label>
+            <input type="text" id="checkoutName" required />
+          </div>
+          <div class="form-group">
+            <label for="checkoutEmail">Email</label>
+            <input type="email" id="checkoutEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="checkoutPhone">Phone Number</label>
+            <input type="text" id="checkoutPhone" required placeholder="017XXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="checkoutPaymentMethod">Payment Method</label>
+            <select id="checkoutPaymentMethod">
+              <option value="SSLCommerz Sandbox">Pay Online (SSLCommerz Sandbox)</option>
+              <option value="Manual Reference">Manual Reference (bKash/Nagad/Bank)</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+          </div>
+          <div class="form-group" id="manualTxGroup" style="display: none;">
+            <label for="checkoutTransactionId">Transaction ID / Reference (Optional)</label>
+            <input type="text" id="checkoutTransactionId" placeholder="Leave blank if paying later" />
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1.25rem;">
+          <button type="submit" id="placeCombinedOrderBtn" class="btn btn-primary">Confirm & Pay</button>
+          <a href="/cart.html" class="btn btn-secondary">Back to Cart</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

@@ -117,75 +117,41 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const productTitle = product.productName || product.category || 'Product';
 
-    if (openOrderBtn && orderCard && orderForm) {
-      document.getElementById('orderProductContext').textContent = productTitle;
+    if (openOrderBtn && typeof addToCart === 'function') {
+      const qtyInput = document.createElement('input');
+      qtyInput.type = 'number';
+      qtyInput.id = 'detailAddQty';
+      qtyInput.min = '1';
+      qtyInput.step = '1';
+      qtyInput.value = '1';
+      qtyInput.setAttribute('aria-label', 'Quantity');
+      qtyInput.style.width = '70px';
+      qtyInput.style.padding = '0.5rem';
+      qtyInput.style.borderRadius = '6px';
+      qtyInput.style.border = '1px solid #d1d5db';
 
-      function updateOrderTotal() {
-        const qty = Math.max(1, Number.parseInt(orderQtyInput.value, 10) || 1);
-        orderTotalPreview.textContent = 'Total Amount: ' + formatPrice(Number(product.finalPrice) * qty);
-      }
-      orderQtyInput.addEventListener('input', updateOrderTotal);
-      updateOrderTotal();
+      const getSelectedQty = () => {
+        const parsed = Number.parseInt(qtyInput.value, 10);
+        if (!Number.isInteger(parsed) || parsed < 1) {
+          qtyInput.value = '1';
+          return 1;
+        }
+        return parsed;
+      };
 
-      openOrderBtn.addEventListener('click', async () => {
-        const session = await getCurrentUser();
-        if (!session || !session.user) {
-          window.location.href = '/login.html';
-          return;
-        }
-        if (session.user.role !== 'customer') {
-          showMessage('detailsStatus', 'Only Customer accounts can place orders.', 'error');
-          return;
-        }
-        document.getElementById('orderName').value = session.user.name || '';
-        document.getElementById('orderEmail').value = session.user.email || '';
-        orderCard.classList.remove('hidden');
-        orderCard.scrollIntoView({ behavior: 'smooth' });
+      const addCartBtn = document.createElement('button');
+      addCartBtn.type = 'button';
+      addCartBtn.className = 'btn btn-primary';
+      addCartBtn.textContent = 'Add to Cart';
+      addCartBtn.addEventListener('click', () => {
+        const qty = getSelectedQty();
+        addToCart({ ...product, seller }, qty);
+        showMessage('detailsStatus', `${productTitle} (×${qty}) added to cart!`, 'success');
       });
 
-      if (cancelOrderBtn) {
-        cancelOrderBtn.addEventListener('click', () => {
-          orderCard.classList.add('hidden');
-          clearMessage('orderMessageBox');
-        });
-      }
-
-      orderForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        clearMessage('orderMessageBox');
-
-        const payload = {
-          productId: product._id,
-          customerName: document.getElementById('orderName').value.trim(),
-          email: document.getElementById('orderEmail').value.trim(),
-          phone: document.getElementById('orderPhone').value.trim(),
-          quantity: Number.parseInt(orderQtyInput.value, 10),
-          paymentMethod: document.getElementById('orderPaymentMethod').value,
-          transactionId: document.getElementById('orderTransactionId').value.trim()
-        };
-
-        try {
-          const res = await fetch('/api/orders', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify(payload)
-          });
-          const resData = await res.json();
-
-          if (!res.ok) {
-            showMessage('orderMessageBox', resData.message || 'Failed to place order.', 'error');
-            return;
-          }
-
-          showMessage('orderMessageBox', resData.message, 'success');
-          orderForm.reset();
-          orderQtyInput.value = 1;
-          updateOrderTotal();
-        } catch (err) {
-          showMessage('orderMessageBox', 'Unable to connect to the server.', 'error');
-        }
-      });
+      openOrderBtn.parentNode.insertBefore(qtyInput, openOrderBtn);
+      openOrderBtn.parentNode.insertBefore(addCartBtn, openOrderBtn);
+      openOrderBtn.remove();
     }
 
     // Setup Send Enquiry button and form

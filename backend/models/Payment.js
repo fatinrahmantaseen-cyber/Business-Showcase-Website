@@ -9,6 +9,12 @@ const paymentSchema = new mongoose.Schema(
       required: true,
       unique: true
     },
+    orderIds: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Order'
+      }
+    ],
     customerId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
@@ -44,7 +50,20 @@ const paymentSchema = new mongoose.Schema(
       type: String,
       enum: ['Pending', 'Submitted', 'Verified', 'Rejected', 'Refunded'],
       default: 'Pending'
-    }
+    },
+    attempts: [
+      {
+        transactionId: { type: String, required: true },
+        amount: { type: Number, required: true },
+        status: {
+          type: String,
+          enum: ['Pending', 'Failed', 'Cancelled', 'Verified'],
+          default: 'Pending'
+        },
+        validationId: { type: String, default: '' },
+        createdAt: { type: Date, default: Date.now }
+      }
+    ]
   },
   {
     timestamps: true

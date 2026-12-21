@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart | Business Showcase</title>
+  <meta name="description" content="Review your selected products and proceed to combined checkout." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand">Business Showcase</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/index.html">Home</a>
+        <a href="/products.html">Products</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <h1>Shopping Cart</h1>
+        <div style="display: flex; gap: 0.75rem;">
+          <a href="/products.html" class="btn btn-secondary">Continue Shopping</a>
+          <button type="button" id="clearCartBtn" class="btn btn-secondary">Clear Entire Cart</button>
+        </div>
+      </div>
+
+      <div id="cartMessageBox" class="message-box hidden" style="margin-top: 1rem;"></div>
+
+      <div id="emptyCartBox" class="hidden" style="text-align: center; padding: 2rem 0;">
+        <p class="text-muted">Your shopping cart is currently empty.</p>
+        <a href="/products.html" class="btn btn-primary" style="margin-top: 1rem;">Browse Products</a>
+      </div>
+
+      <div id="cartTableWrap" class="hidden" style="margin-top: 1.5rem; overflow-x: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Seller</th>
+              <th>Unit Price</th>
+              <th>Quantity</th>
+              <th>Subtotal</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cartTableBody"></tbody>
+        </table>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem;">
+          <h2 id="cartGrandTotal">Grand Total: ৳0.00</h2>
+          <a href="/checkout.html" id="proceedCheckoutBtn" class="btn btn-primary">Proceed to Checkout</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/cart-page.js"></script>
+</body>
+</html>
