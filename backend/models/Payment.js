@@ -54,6 +54,7 @@ const paymentSchema = new mongoose.Schema(
     attempts: [
       {
         transactionId: { type: String, required: true },
+        spOrderId: { type: String, default: '' },
         amount: { type: Number, required: true },
         status: {
           type: String,

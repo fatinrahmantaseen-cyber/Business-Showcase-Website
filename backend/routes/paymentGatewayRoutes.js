@@ -10,6 +10,47 @@ const router = express.Router();
 const SSLCOMMERZ_SANDBOX_INIT_URL = 'https://sandbox.sslcommerz.com/gwprocess/v4/api.php';
 const SSLCOMMERZ_SANDBOX_VALIDATE_URL = 'https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php';
 
+function getShurjoPayConfig() {
+  const username = (process.env.SHURJOPAY_USERNAME || '').trim();
+  const password = (process.env.SHURJOPAY_PASSWORD || '').trim();
+  const baseApiUrl = (process.env.SHURJOPAY_BASE_URL || 'https://sandbox.shurjopayment.com/api')
+    .trim()
+    .replace(/\/+$/, '');
+  const prefix = (process.env.SHURJOPAY_PREFIX || 'NOK').trim();
+  const appBaseUrl = (process.env.APP_BASE_URL || 'http://localhost:5000').trim().replace(/\/+$/, '');
+
+  if (!username || !password) return null;
+  return { username, password, baseApiUrl, prefix, appBaseUrl };
+}
+
+let shurjoTokenCache = { token: null, storeId: null, expiresAt: 0 };
+
+async function getShurjoPayToken(spConfig) {
+  const now = Date.now();
+  if (shurjoTokenCache.token && shurjoTokenCache.expiresAt > now + 60000) {
+    return shurjoTokenCache;
+  }
+
+  const res = await fetch(`${spConfig.baseApiUrl}/get_token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: spConfig.username, password: spConfig.password })
+  });
+  const data = await res.json();
+
+  if (!res.ok || String(data.sp_code) !== '200' || !data.token) {
+    throw new Error('shurjoPay authentication failed.');
+  }
+
+  const expiresInSec = Number(data.expires_in) || 900;
+  shurjoTokenCache = {
+    token: data.token,
+    storeId: data.store_id,
+    expiresAt: now + expiresInSec * 1000
+  };
+  return shurjoTokenCache;
+}
+
 function getGatewayConfig() {
   const storeId = (process.env.SSLCOMMERZ_STORE_ID || '').trim();
   const storePassword = (process.env.SSLCOMMERZ_STORE_PASSWORD || '').trim();
@@ -42,13 +83,14 @@ async function validateWithSSLCommerz(valId, storeId, storePassword) {
   return response.json();
 }
 
-// POST /api/payment-gateway/initiate - Start SSLCommerz Sandbox Hosted Checkout
+// POST /api/payment-gateway/initiate - Start Hosted Checkout (shurjoPay if configured, else SSLCommerz)
 router.post('/initiate', protect, requireRole('customer'), async (req, res) => {
   try {
+    const spConfig = getShurjoPayConfig();
     const config = getGatewayConfig();
-    if (!config) {
+    if (!spConfig && !config) {
       return res.status(503).json({
-        message: 'SSLCommerz sandbox is not configured on the server.'
+        message: 'Payment gateway is not configured on the server.'
       });
     }
 
@@ -137,7 +179,8 @@ router.post('/initiate', protect, requireRole('customer'), async (req, res) => {
       return res.status(400).json({ message: 'Invalid payable order amount.' });
     }
 
-    const tranId = `SSLC_${order._id.toString().slice(-6)}_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
+    const tranPrefix = spConfig ? (spConfig.prefix || 'SP') : 'SSLC';
+    const tranId = `${tranPrefix}_${order._id.toString().slice(-6)}_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
 
     if (payment) {
       payment.transactionId = tranId;
@@ -158,6 +201,52 @@ router.post('/initiate', protect, requireRole('customer'), async (req, res) => {
         paymentMethod: 'SSLCommerz Sandbox',
         paymentStatus: 'Pending',
         attempts: [{ transactionId: tranId, amount: payableAmount, status: 'Pending' }]
+      });
+    }
+
+    if (spConfig) {
+      const auth = await getShurjoPayToken(spConfig);
+      const spPayload = {
+        prefix: spConfig.prefix,
+        token: auth.token,
+        return_url: `${spConfig.appBaseUrl}/api/payment-gateway/shurjopay/return`,
+        cancel_url: `${spConfig.appBaseUrl}/api/payment-gateway/shurjopay/cancel`,
+        store_id: auth.storeId,
+        amount: payableAmount.toFixed(2),
+        order_id: tranId,
+        currency: 'BDT',
+        customer_name: order.customerName || req.user.name || 'Customer',
+        customer_address: 'Dhaka',
+        customer_phone: order.phone || '01700000000',
+        customer_city: 'Dhaka',
+        customer_post_code: '1212',
+        customer_email: order.email || req.user.email || 'customer@example.com',
+        client_ip: req.ip || '127.0.0.1'
+      };
+
+      const spRes = await fetch(`${spConfig.baseApiUrl}/secret-pay`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(spPayload)
+      });
+      const spData = await spRes.json();
+
+      if (!spRes.ok || !spData.checkout_url || !spData.sp_order_id) {
+        console.error('shurjoPay initiate error:', { httpStatus: spRes.status, spCode: spData && spData.sp_code });
+        return res.status(502).json({ message: 'Unable to initiate shurjoPay payment session.' });
+      }
+
+      const latestAttempt = payment.attempts[payment.attempts.length - 1];
+      if (latestAttempt) {
+        latestAttempt.spOrderId = String(spData.sp_order_id);
+      }
+      payment.paymentMethod = 'shurjoPay Sandbox';
+      await payment.save();
+
+      return res.status(200).json({
+        gatewayUrl: spData.checkout_url,
+        transactionId: tranId,
+        spOrderId: spData.sp_order_id
       });
     }
 
@@ -372,6 +461,98 @@ router.post('/ipn', async (req, res) => {
   } catch (error) {
     return res.status(500).json({ message: 'IPN processing error.' });
   }
+});
+
+// GET /api/payment-gateway/shurjopay/return - Verify shurjoPay transaction server-side
+router.get('/shurjopay/return', async (req, res) => {
+  const spOrderId = String((req.query && req.query.order_id) || '').trim();
+  try {
+    const spConfig = getShurjoPayConfig();
+    if (!spConfig || !spOrderId) {
+      return res.redirect('/payment-result.html?status=fail');
+    }
+
+    const payment = await Payment.findOne({ 'attempts.spOrderId': spOrderId });
+    if (!payment) {
+      return res.redirect('/payment-result.html?status=fail');
+    }
+
+    if (payment.paymentStatus === 'Verified') {
+      return res.redirect(
+        `/payment-result.html?status=success&tran_id=${encodeURIComponent(payment.transactionId)}&order_id=${encodeURIComponent(
+          payment.orderId.toString()
+        )}`
+      );
+    }
+
+    const auth = await getShurjoPayToken(spConfig);
+    const verRes = await fetch(`${spConfig.baseApiUrl}/verification`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${auth.token}`
+      },
+      body: JSON.stringify({ order_id: spOrderId })
+    });
+    const verJson = await verRes.json();
+    const verData = Array.isArray(verJson) ? verJson[0] : verJson;
+
+    const attempt = payment.attempts.find((a) => a.spOrderId === spOrderId);
+    const expectedAmount = attempt ? Number(attempt.amount) : Number(payment.amount);
+    const expectedTranId = attempt ? attempt.transactionId : payment.transactionId;
+
+    const spCodeOk = Number(verData && verData.sp_code) === 1000;
+    const bankOk = String((verData && verData.bank_status) || '').toLowerCase() === 'success';
+    const amountOk = Math.abs(Number(verData && verData.amount) - expectedAmount) < 0.01;
+    const currencyOk = String((verData && verData.currency) || '').toUpperCase() === 'BDT';
+    const tranOk = String((verData && verData.customer_order_id) || '') === String(expectedTranId);
+
+    if (!verRes.ok || !spCodeOk || !bankOk || !amountOk || !currencyOk || !tranOk) {
+      if (attempt && payment.paymentStatus !== 'Verified') {
+        attempt.status = 'Failed';
+        await payment.save();
+      }
+      return res.redirect(`/payment-result.html?status=fail&tran_id=${encodeURIComponent(expectedTranId)}`);
+    }
+
+    payment.paymentStatus = 'Verified';
+    payment.transactionId = expectedTranId;
+    payment.validationId = spOrderId;
+    payment.paymentMethod = verData.method ? `shurjoPay (${verData.method})` : 'shurjoPay Sandbox';
+    if (attempt) {
+      attempt.status = 'Verified';
+      attempt.validationId = spOrderId;
+    }
+    await payment.save();
+
+    return res.redirect(
+      `/payment-result.html?status=success&tran_id=${encodeURIComponent(expectedTranId)}&order_id=${encodeURIComponent(
+        payment.orderId.toString()
+      )}`
+    );
+  } catch (error) {
+    console.error('shurjoPay return error:', { name: error && error.name, message: error && error.message });
+    return res.redirect('/payment-result.html?status=fail');
+  }
+});
+
+// GET /api/payment-gateway/shurjopay/cancel - Handle shurjoPay cancel redirect
+router.get('/shurjopay/cancel', async (req, res) => {
+  const spOrderId = String((req.query && req.query.order_id) || '').trim();
+  try {
+    if (spOrderId) {
+      const payment = await Payment.findOne({ 'attempts.spOrderId': spOrderId });
+      if (payment && payment.paymentStatus !== 'Verified') {
+        const attempt = payment.attempts.find((a) => a.spOrderId === spOrderId);
+        if (attempt) attempt.status = 'Cancelled';
+        payment.paymentStatus = 'Pending';
+        await payment.save();
+      }
+    }
+  } catch (error) {
+    // Ignore DB errors on cancel redirect
+  }
+  return res.redirect('/payment-result.html?status=cancel');
 });
 
 module.exports = router;
